@@ -3,6 +3,7 @@ const app = express()
 const dotenv = require('dotenv')
 const cors = require('cors')
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+const { createRemoteJWKSet, jwtVerify } = require('jose-cjs');
 const port = process.env.PORT || 5000
 dotenv.config()
 
@@ -19,13 +20,29 @@ const client = new MongoClient(uri, {
     }
 });
 
+const JWKS = createRemoteJWKSet(
+    new URL(`${process.env.NEXT}/api/auth/jwks`)
+)
+
 const verify = async (req,res,next) => {
-    const header = req.headers.authorization
-    if(header!== "logged in"){
+    const header = req?.headers?.authorization
+    if(!header){
         return res.status(401).json({message: "Unauthorized"})
     }
-    console.log(header)
-    next()
+    const token = header.split(' ')[1]
+    if(!token){
+        return res.status(401).json({message: "Unauthorized"})
+    }
+    // console.log(token)
+
+    try{
+        const { payload } = await jwtVerify(token,JWKS)
+        console.log(payload)
+        next()
+    }
+    catch(error){
+        return res.status(403).json({message: "Forbidden"})
+    }
 }
 
 const run = async () => {
