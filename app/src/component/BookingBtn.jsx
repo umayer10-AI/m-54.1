@@ -8,7 +8,7 @@ const BookingBtn = ({p,id}) => {
     const a = async () => {
 
         const token = await authClient.token()
-        const {t} = token?.data
+        const t = token?.data
         console.log(t)
 
         const b = {
@@ -21,7 +21,7 @@ const BookingBtn = ({p,id}) => {
             imageUrl: p.imageUrl,
             price: p.price,
         }
-        await bookingPost(b)
+        await bookingPost(b,t)
     }
 
     return (
