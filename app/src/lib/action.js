@@ -31,11 +31,12 @@ export const deleteData = async (id) => {
     return data
 }
 
-export const editUser = async (id,v) => {
+export const editUser = async (id,v,t) => {
     const res = await fetch(`http://localhost:5000/destination/${id}`,{
         method: "PUT",
         headers:{
-            "content-type" : "application/json"
+            "content-type" : "application/json",
+            authorization: `Bearer ${t?.token}`
         },
         body: JSON.stringify(v)
     })
@@ -62,9 +63,12 @@ export const bookingPost = async (v,t) => {
     return data
 }
 
-export const deleteBooking = async (id) => {
+export const deleteBooking = async (id,t) => {
     const res = await fetch(`http://localhost:5000/booking/${id}`,{
-        method: "DELETE"
+        method: "DELETE",
+        headers:{
+            authorization: `Bearer ${t?.token}`
+        }
     })
     const data = await res.json()
     if(data.deletedCount > 0){
