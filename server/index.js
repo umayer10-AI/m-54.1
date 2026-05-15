@@ -33,8 +33,9 @@ const run = async () => {
         })
 
         app.get('/destination/:id', async (req,res,next) => {
-            
-
+            const header = req.headers.authorization
+            console.log(header)
+            next()
         }
         , async (req,res) => {
             const {id} = req.params
