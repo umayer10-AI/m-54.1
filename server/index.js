@@ -32,7 +32,11 @@ const run = async () => {
             res.send(result)
         })
 
-        app.get('/destination/:id', async (req,res) => {
+        app.get('/destination/:id', async (req,res,next) => {
+            
+
+        }
+        , async (req,res) => {
             const {id} = req.params
             const result = await userCollection.findOne({_id: new ObjectId(id)})
             res.json(result)
@@ -101,7 +105,7 @@ run().catch(console.dir);
 
 
 app.get('/', (req, res) => {
-  res.send('Hello World Umayer')
+  res.send('Hello World Umayer Boss')
 })
 
 app.listen(port, () => {
